@@ -37,3 +37,11 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  indexnow:
+    # After the site is live, announce its URLs to IndexNow engines (Bing and others).
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notify IndexNow
+        run: bash scripts/indexnow.sh https://taekwondopedropovoa.pt
