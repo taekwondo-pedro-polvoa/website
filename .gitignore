@@ -2,3 +2,6 @@
 /resources/
 /.hugo_build.lock
 .DS_Store
+
+# Internal docs live in the private repository ivensdeveloper/tkd-publicador; never commit them here.
+/docs/

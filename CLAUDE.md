@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Website of the taekwondo academy of **Pedro Póvoa** in Porto, Portugal. It is a static, multilingual Hugo site with a blog, hosted on GitHub Pages under a dedicated GitHub organization. Status: **Hugo skeleton built and running locally** (`make start`, `make check`); real club facts come from the club's own documents (season letter 2026/2027). The plan lives in `docs/`. The correct brand spelling is **Pedro Póvoa** (accent, with "v"); the GitHub organization `taekwondo-pedro-polvoa` and the local directory carry an older misspelling and are kept only because they already exist.
+Website of the taekwondo academy of **Pedro Póvoa** in Porto, Portugal. It is a static, multilingual Hugo site with a blog, hosted on GitHub Pages under a dedicated GitHub organization. Status: **Hugo skeleton built and running locally** (`make start`, `make check`); real club facts come from the club's own documents (season letter 2026/2027). Internal docs (plans, research, proposals, domain purchase, PDFs) live in the private GitLab repository `ivensdeveloper/tkd-publicador`, folder `docs/` (local clone: `/opt/gocode/src/tkd-publicador`); never add them back to this public repository. The correct brand spelling is **Pedro Póvoa** (accent, with "v"); the GitHub organization `taekwondo-pedro-polvoa` and the local directory carry an older misspelling and are kept only because they already exist.
 
-- **Stack (planned)**: Hugo extended, SCSS, a little vanilla JS, Mermaid only if a post needs it. No backend, no database, no framework. See `docs/arquitetura-site.md`.
+- **Stack (planned)**: Hugo extended, SCSS, a little vanilla JS, Mermaid only if a post needs it. No backend, no database, no framework. See `docs/arquitetura-site.md` in the private repository.
 - **Brand**: "Taekwondo Pedro Póvoa"; leader is Pedro Póvoa OLY (Olympic athlete, 7th at Beijing 2008, per the club's letter). Training place: Escola Secundária de Fontes Pereira de Melo, Porto. Competition athletes are minors: never list their names on the site; the enrolment form (`Ficha de inscrição`) holds the image authorization (AUTORIZO / NÃO AUTORIZO) that must be checked per athlete.
 - **Scope split**: this repository is ONLY the public site (GitHub Pages). The administrative side (enrolment form, downloadable documents, athlete lists, fees, member area, payments) will be a separate project hosted elsewhere. Do not add personal-data features, forms, or those documents here; link to the admin project once it exists.
-- **Hosting (planned)**: GitHub Pages from a repository inside the academy's GitHub organization. See `docs/github-organizacao.md`.
+- **Hosting**: GitHub Pages from `taekwondo-pedro-polvoa/website` (public), served at the custom domain `https://taekwondopedropovoa.pt/` with DNS on Cloudflare.
 - **Reference project**: `/opt/js/signorini/website` (Hugo, 4 languages, blog, `deploy.sh`, `Makefile`). Borrow its structure (split config, `i18n/`, `data/*.yaml`, `archetypes/`, partials). Do NOT copy its content, branding, author bio or domain.
 - **Languages**: Portuguese (pt-PT) is primary; English and Spanish are secondary. The audience is local (Porto), so use European Portuguese wording.
 - **Leftovers**: `index.js` and `package.json` came from the IDE project template and are not part of the site. Ask the user before removing them.
@@ -45,8 +45,7 @@ Website of the taekwondo academy of **Pedro Póvoa** in Porto, Portugal. It is a
 - **Confirm with the user before creating or changing any GitHub repository, team, visibility or Pages setting.** Publishing is public and may be indexed even if deleted later.
 - GitHub does not let `gh` or the API create a normal organization; the user creates it in the web UI (steps in `docs/github-organizacao.md`). Repositories inside it can then be created with `gh`.
 - `gh auth status` may show an invalid token on this machine. Do not re-authenticate on your own; tell the user to run `gh auth login`.
-- **The ambient `kubectl` / `~/.kube/config` context on this machine is a PRODUCTION cluster of other projects.** Never use it from here.
-- **Domain decision**: for now the site is served from `https://taekwondo-pedro-polvoa.github.io/website/` (repository `taekwondo-pedro-polvoa/website`, remote `origin` over SSH, branch `main`; it is private and GitHub Pages on Free needs public, so ask the user before changing visibility). Use `relURL`/`absURL` in layouts because of the `/website/` subpath. The goal is only to show the Mestre. No custom domain, no `CNAME`, no DNS changes until the user says so.
+- **Domain**: the site is served at `https://taekwondopedropovoa.pt/` (GitHub Pages custom domain, `baseURL` in `config/_default/hugo.toml`). DNS is on Cloudflare; the domain is registered at Dynadot by the association. Do not change DNS, the Pages domain or the repository visibility without the user's say-so. Keep `relURL`/`absURL` in layouts.
 
 ## Testing and Verification
 
@@ -82,15 +81,15 @@ Full rules in `docs/blog.md`; short version:
 
 ### IMPORTANT: Always Consult These Docs
 
-Before making changes, review `docs/`:
+The docs are in the private repository (`/opt/gocode/src/tkd-publicador/docs/`), not here. Before making changes, review:
 
 - Index -> `docs/README.md`
 - Goals, scope, phases, open questions -> `docs/planeamento.md`
-- GitHub organization, repositories, Pages, domain -> `docs/github-organizacao.md`
+- GitHub organization, repositories, Pages, domain -> `docs/github-organizacao.md` and `docs/dominio.md`
 - Hugo structure, i18n, diagrams -> `docs/arquitetura-site.md`
 - Blog workflow, front matter, consent, SEO -> `docs/blog.md`
 
-Record landmines in `docs/GOTCHAS.md` (create on first use).
+Record landmines in `docs/GOTCHAS.md` of the private repository.
 
 ### CRITICAL: Add TLDR to All Docs
 
@@ -105,7 +104,7 @@ Use **standard** Mermaid only, never C4-specific syntax (`C4Context`, `C4Contain
 
 ## Markdown Authoring Rules
 
-Files under `docs/` are converted to PDF via pandoc + pdflatex:
+Files under the private repository's `docs/` are converted to PDF via pandoc + pdflatex:
 
 - **No Unicode box-drawing characters or arrows**: use `+ - |` and `->` `<-` `v` `^`.
 - **Inside code blocks**, only ASCII (U+0000 to U+007F).
