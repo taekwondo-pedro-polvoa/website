@@ -2,7 +2,7 @@
 title: "Primeira aula de taekwondo: o que levar e o que esperar"
 date: 2026-10-08
 description: "Vai experimentar taekwondo? Veja o que vestir e levar à primeira aula, o que se faz lá e que avisos dar ao treinador antes de começar."
-draft: true
+draft: false
 tags: ["pais", "iniciacao", "primeira-aula"]
 author: "Taekwondo Pedro Póvoa"
 ---

@@ -2,7 +2,7 @@
 title: "How Olympic taekwondo works: the rules of the fight"
 date: 2026-10-08
 description: "At the Olympic Games taekwondo is sparring only. See how scoring works, how long a fight lasts, which fouls are penalised and how video review works."
-draft: true
+draft: false
 tags: ["competition", "rules", "olympics"]
 author: "Taekwondo Pedro Póvoa"
 ---

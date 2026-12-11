@@ -2,7 +2,7 @@
 title: "A partir de que idade se pode começar a treinar taekwondo?"
 date: 2026-10-08
 description: "Não há uma idade única para começar taekwondo. Veja o que conta mais do que o número, como são as aulas dos mais novos e que dúvidas esclarecer antes."
-draft: true
+draft: false
 tags: ["criancas", "pais", "iniciacao"]
 author: "Taekwondo Pedro Póvoa"
 ---

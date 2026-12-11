@@ -2,7 +2,7 @@
 title: "Taekwondo ajuda a concentração das crianças?"
 date: 2026-10-08
 description: "O taekwondo pode ajudar a criança a ouvir, esperar e controlar-se, mas não é um tratamento. Veja o que se sabe e que perguntas fazer."
-draft: true
+draft: false
 tags: ["criancas", "pais", "concentracao"]
 author: "Taekwondo Pedro Póvoa"
 ---

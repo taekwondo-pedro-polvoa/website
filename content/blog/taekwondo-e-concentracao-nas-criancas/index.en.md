@@ -2,7 +2,7 @@
 title: "Does taekwondo help children concentrate?"
 date: 2026-10-08
 description: "Taekwondo can help a child listen, wait and stay in control, but it is not a treatment. See what is known and what questions to ask."
-draft: true
+draft: false
 tags: ["children", "parents", "concentration"]
 author: "Taekwondo Pedro Póvoa"
 ---

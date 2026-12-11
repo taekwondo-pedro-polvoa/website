@@ -2,7 +2,7 @@
 title: "Your first taekwondo class: what to bring and what to expect"
 date: 2026-10-08
 description: "Trying taekwondo? See what to wear and bring to the first class, what happens there and what to tell the trainer before you start."
-draft: true
+draft: false
 tags: ["parents", "beginners", "first-class"]
 author: "Taekwondo Pedro Póvoa"
 ---

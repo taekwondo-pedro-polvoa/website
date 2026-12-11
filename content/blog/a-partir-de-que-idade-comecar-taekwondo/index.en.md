@@ -2,7 +2,7 @@
 title: "What age can you start training taekwondo?"
 date: 2026-10-08
 description: "There is no single age to start taekwondo. See what matters more than the number, what classes for younger children look like and what to ask first."
-draft: true
+draft: false
 tags: ["children", "parents", "beginners"]
 author: "Taekwondo Pedro Póvoa"
 ---

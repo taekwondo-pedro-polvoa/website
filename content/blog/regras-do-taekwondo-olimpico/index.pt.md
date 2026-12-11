@@ -2,7 +2,7 @@
 title: "Como funciona o taekwondo olímpico: as regras do combate"
 date: 2026-10-08
 description: "Nos Jogos Olímpicos o taekwondo é só combate. Veja como se pontua, quanto dura um combate, que faltas dão penalização e como funciona o vídeo."
-draft: true
+draft: false
 tags: ["competicao", "regras", "olimpicos"]
 author: "Taekwondo Pedro Póvoa"
 ---
