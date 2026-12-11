@@ -1,5 +1,5 @@
-# baseURL carries the /website/ subpath of the GitHub project site; layouts must use relURL/absURL.
-baseURL = "https://taekwondo-pedro-polvoa.github.io/website/"
+# Site served at the custom domain root (GitHub Pages custom domain, DNS on Cloudflare). Keep relURL/absURL in layouts.
+baseURL = "https://taekwondopedropovoa.pt/"
 title = "Taekwondo Pedro Póvoa"
 defaultContentLanguage = "pt"
 defaultContentLanguageInSubdir = false
