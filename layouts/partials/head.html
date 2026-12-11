@@ -4,7 +4,7 @@
 {{- if site.Params.noindex }}
 <meta name="robots" content="noindex, nofollow">
 {{- end }}
-{{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+{{- $title := cond .IsHome (printf "%s | %s" site.Title (i18n "seo_home_suffix")) (printf "%s | %s" .Title site.Title) }}
 {{- $desc := cond (ne .Description "") .Description site.Params.description }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
@@ -13,6 +13,10 @@
 <meta property="og:description" content="{{ $desc }}">
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- /* x-default points to the Portuguese page, the primary audience. */}}
+{{- range where .AllTranslations "Language.Lang" "pt" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
 {{- end }}
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
 <meta property="og:url" content="{{ .Permalink }}">
@@ -28,6 +32,7 @@
 <meta property="og:image:alt" content="{{ $alt }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ $share }}">
+{{ partial "seo-jsonld.html" . }}
 {{- with .OutputFormats.Get "RSS" }}
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
 {{- end }}

@@ -1,0 +1,21 @@
+{{- /* Structured data for search engines. Facts come only from data/contacto.yaml; empty values are left out. */}}
+{{- $c := hugo.Data.contacto }}
+{{- $sameAs := slice }}
+{{- with $c.facebook }}{{ $sameAs = $sameAs | append . }}{{ end }}
+{{- with $c.instagram }}{{ $sameAs = $sameAs | append . }}{{ end }}
+{{- $club := dict "@type" "SportsClub" "@id" (printf "%s#club" ("" | absLangURL)) "name" $c.nome "url" ("" | absLangURL) "logo" ("img/logo.png" | absURL) "image" ("img/share-card.png" | absURL) "description" site.Params.description "sport" "Taekwondo" }}
+{{- with $c.entidade }}{{ $club = merge $club (dict "legalName" .) }}{{ end }}
+{{- with $c.email }}{{ $club = merge $club (dict "email" .) }}{{ end }}
+{{- with $c.telefone }}{{ $club = merge $club (dict "telephone" (printf "+351 %s" .)) }}{{ end }}
+{{- with $c.cidade }}{{ $club = merge $club (dict "address" (dict "@type" "PostalAddress" "addressLocality" . "addressCountry" "PT")) }}{{ end }}
+{{- with $c.local_treino }}{{ $club = merge $club (dict "location" (dict "@type" "Place" "name" . "address" (dict "@type" "PostalAddress" "addressLocality" $c.cidade "addressCountry" "PT"))) }}{{ end }}
+{{- with $sameAs }}{{ $club = merge $club (dict "sameAs" .) }}{{ end }}
+{{- $club = merge $club (dict "founder" (dict "@type" "Person" "name" "Pedro Póvoa")) }}
+{{- if .IsHome }}
+<script type="application/ld+json">{{ merge (dict "@context" "https://schema.org") $club | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "blog") }}
+{{- $img := "img/share-card.png" | absURL }}
+{{- with .Params.image }}{{ with $.Resources.GetMatch . }}{{ $img = (.Fill "1200x630 q80").Permalink }}{{ end }}{{ end }}
+{{- $post := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" .Description "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "inLanguage" site.Language.Locale "url" .Permalink "mainEntityOfPage" .Permalink "image" $img "author" (dict "@type" "Organization" "name" $c.nome "url" ("" | absLangURL)) "publisher" (dict "@type" "Organization" "name" $c.nome "logo" (dict "@type" "ImageObject" "url" ("img/logo.png" | absURL))) }}
+<script type="application/ld+json">{{ $post | jsonify | safeJS }}</script>
+{{- end }}

@@ -17,8 +17,8 @@ enableRobotsTXT = true
   section = ["HTML", "RSS"]
 
 [params]
-  # Preview phase: keep search engines out. Set to false (and remove this line) at launch.
-  noindex = true
+  # Launched 2026-12-11 at taekwondopedropovoa.pt: search engines allowed. Set noindex = true only for a private preview.
+  noindex = false
   description = "Academia de taekwondo do Pedro Póvoa, no Porto."
 
 # pt is the default; en is enabled. To add es: add a [languages.es] block, menus.es.toml and content/*.es.md.
@@ -32,3 +32,5 @@ enableRobotsTXT = true
     label = "English"
     locale = "en-GB"
     weight = 2
+    [languages.en.params]
+      description = "Taekwondo school in Porto, Portugal, led by Olympic athlete Pedro Póvoa."
