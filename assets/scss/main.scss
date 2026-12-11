@@ -110,6 +110,10 @@ h3 { font-size: 1.5rem; }
 
 footer.site-footer { background: var(--brand-navy); color: #cfd7ea; text-align: center; padding: 2.5rem 1rem; border-top: 4px solid var(--brand-red); }
 footer.site-footer a { color: #fff; }
+// Legal line and builder credit stay small so they do not compete with the club name
+.site-footer .footer-entity { font-size: .85rem; line-height: 1.5; margin-top: .5rem; }
+.site-footer .footer-credit { font-size: .75rem; opacity: .7; margin-top: 1rem; }
+.site-footer .footer-credit a { color: inherit; }
 
 // Scroll reveal: content is visible without JS; the .js class (set in <head>) enables the animation
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--d, 0ms); }

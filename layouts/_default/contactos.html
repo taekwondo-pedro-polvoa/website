@@ -10,6 +10,7 @@
   {{ if or .facebook .instagram }}<li><strong>{{ i18n "label_social" }}</strong><br>
     {{ with .facebook }}<a href="{{ . }}" rel="noopener">Facebook</a>{{ end }}
     {{ with .instagram }}<br><a href="{{ . }}" rel="noopener">Instagram</a>{{ end }}</li>{{ end }}
+  {{ with .entidade }}<li><strong>{{ i18n "label_entity" }}</strong><br>{{ . }}{{ with hugo.Data.contacto.nipc }}<br>{{ i18n "label_tax_id" }} {{ . }}{{ end }}{{ with hugo.Data.contacto.sede }}<br>{{ i18n "label_seat" }}: {{ . }}{{ end }}</li>{{ end }}
 </ul>
 {{ if not (or .telefone .email) }}<p class="note">{{ i18n "contact_cta_text" }}</p>{{ end }}
 {{ end }}
